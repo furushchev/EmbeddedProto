@@ -31,11 +31,12 @@ jobs:
         mkdir generated
         protoc --plugin=/usr/bin/protoc-gen-eams --eams_out=./generated /usr/include/google/protobuf/timestamp.proto
 
-        echo '#include "google/protobuf/timestamp.h' > main.cpp
+        echo '#include "google/protobuf/timestamp.h"' > main.cpp
         echo '' >> main.cpp
         echo 'int main() {' >> main.cpp
         echo '  google::protobuf::Timestamp proto;' >> main.cpp
         echo '  return 0;' >> main.cpp
         echo '}' >> main.cpp
         
-        g++ -I /usr/src/EmbeddedProto/ -I./generated /usr/src/EmbeddedProto/*.cpp main.cpp
+        g++ -o main -I /usr/src/EmbeddedProto/ -I./generated /usr/src/EmbeddedProto/*.cpp main.cpp
+        ./main
