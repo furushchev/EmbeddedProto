@@ -24,6 +24,8 @@ jobs:
       run: fakeroot dpkg-buildpackage -us -uc -b
     - name: Install built package
       run: dpkg -i ../embedded-proto*.deb
+    - name: Cleanup workspace
+      run: git clean -dfx
     - name: Test EmbeddedProto
       run: |
         mkdir build

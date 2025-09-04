@@ -43,3 +43,12 @@ code_coverage_report/**
 
 # Ignore the generated options file.
 generator/EmbeddedProto/embedded_proto_options_pb2.py
+
+# Debian packages
+debian/*.debhelper
+debian/debhelper-build-stamp
+debian/files
+debian/embedded-proto
+debian/embedded-proto.substvars
+generator/debian
+generator/*.egg-info

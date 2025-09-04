@@ -27,6 +27,7 @@ EmbeddedProto = ["templates/*"]
 
 [tool.setuptools.packages.find]
 where = ["."]
+exclude = ["debian*"]
 
 [tool.setuptools_scm]
 root = ".."
