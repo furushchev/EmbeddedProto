@@ -7,8 +7,12 @@ on:
   workflow_dispatch:
 
 jobs:
-  build-test:
-    runs-on: [self-hosted, linux, x64, vcpu-default, mem-default, ros-one]
+  release:
+    strategy:
+      fail-fast: false
+      matrix:
+        arch: [amd64, arm64]
+    runs-on: [self-hosted, linux, vcpu-default, mem-default, ros-one, '${{ matrix.arch }}']
     steps:
     - uses: actions/checkout@v4
       with:
