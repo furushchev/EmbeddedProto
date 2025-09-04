@@ -25,6 +25,9 @@ protoc-gen-eams = "EmbeddedProto.main:main_plugin"
 [tool.setuptools.package-data]
 EmbeddedProto = ["templates/*"]
 
+[tool.setuptools.packages.find]
+where = ["."]
+
 [tool.setuptools_scm]
 root = ".."
 

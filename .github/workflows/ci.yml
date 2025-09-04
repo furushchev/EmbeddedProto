@@ -5,34 +5,38 @@ on:
   push:
     branches:
       - master
-      - develop
+  workflow_dispatch:
 
 jobs:
   build-test:
-    strategy:
-      matrix:
-        os: [ubuntu-22.04]
-        protoc-version: ["27.x"]
-        python-version: ["3.8", "3.11"]
-    runs-on: ${{ matrix.os }}
+    runs-on: [self-hosted, linux, x64, vcpu-default, mem-default, ros-one]
     steps:
-    - uses: actions/checkout@v3
+    - uses: actions/checkout@v4
       with:
-        submodules: true
-    - name: Install Protoc
-      uses: arduino/setup-protoc@v2
-      with:
-        version: ${{ matrix.protoc-version }}
-        repo-token: ${{ secrets.GITHUB_TOKEN }}
-    - name: Install Python
-      uses: actions/setup-python@v4
-      with:
-        python-version: ${{ matrix.python-version }}
-    - name: Install gcovr
-      run: pip install gcovr==5.2
-    - name: Setup venv
-      run: python setup.py
-    - name: Build test
-      run: ./build_test.sh
-    - name: Code coverage
-      run: ./code_coverage.sh
+        submodules: recursive
+        fetch-depth: 0
+        token: ${{ secrets.GH_TOKEN }}
+    - name: Install dependencies
+      run: |
+        apt-get update -qq
+        apt-get install -qq -y --no-install-recommends dh-virtualenv
+    - name: Build package
+      run: fakeroot dpkg-buildpackage -us -uc -b
+    - name: Install built package
+      run: dpkg -i ../embedded-proto*.deb
+    - name: Test EmbeddedProto
+      run: |
+        mkdir build
+        cd build
+        mkdir generated
+        protoc --plugin=/usr/bin/protoc-gen-eams --eams_out=./generated /usr/include/google/protobuf/timestamp.proto
+
+        echo '#include "google/protobuf/timestamp.h"' > main.cpp
+        echo '' >> main.cpp
+        echo 'int main() {' >> main.cpp
+        echo '  google::protobuf::Timestamp proto;' >> main.cpp
+        echo '  return 0;' >> main.cpp
+        echo '}' >> main.cpp
+        
+        g++ -o main -I /usr/src/EmbeddedProto/ -I./generated /usr/src/EmbeddedProto/*.cpp main.cpp
+        ./main

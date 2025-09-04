@@ -1,0 +1,29 @@
+name: Release
+
+on:
+  push:
+    branches:
+      - master
+  workflow_dispatch:
+
+jobs:
+  release:
+    strategy:
+      fail-fast: false
+      matrix:
+        arch: [amd64, arm64]
+    runs-on: [self-hosted, linux, vcpu-default, mem-default, ros-one, '${{ matrix.arch }}']
+    steps:
+    - uses: actions/checkout@v4
+      with:
+        submodules: recursive
+        fetch-depth: 0
+        token: ${{ secrets.GH_TOKEN }}
+    - name: Install dependencies
+      run: |
+        apt-get update -qq
+        apt-get install -qq -y --no-install-recommends dh-virtualenv
+    - name: Build package
+      run: fakeroot dpkg-buildpackage -us -uc -b
+    - name: Upload package
+      run: aws s3 cp ../embedded-proto*.deb s3://gitai-gov-installation-files/embedded-proto/
