@@ -1,0 +1,12 @@
+Source: embedded-proto
+Section: python
+Priority: extra
+Maintainer: Embedded AMS B.V. <info@embeddedproto.com>
+Build-Depends: debhelper (>= 13), python3 (>= 3.12), dh-virtualenv (>= 1.2), python3-setuptools, python3-pip, python3-dev, libffi-dev
+Standards-Version: 3.12.3
+
+Package: embedded-proto
+Architecture: any
+Pre-Depends: dpkg (>= 1.22.6), python3 (>= 3.12), protobuf-compiler, ${misc:Pre-Depends}
+Depends: ${misc:Depends}
+Description: EmbeddedProto generator

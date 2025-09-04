@@ -1,0 +1,1 @@
+opt/venvs/embedded-proto/bin/protoc-gen-eams usr/bin/protoc-gen-eams
