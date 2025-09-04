@@ -1,0 +1,6 @@
+embedded-proto (3.5.4-1) noble; urgency=medium
+
+  [ Embedded AMS B.V. ]
+  * Initial release of the package
+
+ -- Embedded AMS B.V. <info@embeddedproto.com>  Wed, 03 Sep 2025 16:41:12 -0700
