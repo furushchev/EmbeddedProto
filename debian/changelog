@@ -1,3 +1,9 @@
+embedded-proto (3.6.0-1) noble; urgency=medium
+
+  * Bump version to 3.6.0
+
+ -- Yuki Furuta <y.furuta@gitai.tech>  Thu, 11 Sep 2025 14:52:59 -0700
+
 embedded-proto (3.5.4-1) noble; urgency=medium
 
   [ Embedded AMS B.V. ]
